@@ -1,0 +1,14 @@
+services:
+  media-nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cosmic-media-nginx:latest
+    restart: unless-stopped
+    expose:
+      - "8080"
+    volumes:
+      - media_data:/content:ro
+
+volumes:
+  media_data:
