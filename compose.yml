@@ -4,9 +4,17 @@ services:
       context: .
       dockerfile: Dockerfile
     image: cosmic-media-nginx:latest
-    restart: unless-stopped
     expose:
-      - "8080"
+      - ${WEB_PORT}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.web2-app.rule=Host(${WEB})
+      - traefik.http.routers.web2-app.entrypoints=websecure
+      - traefik.http.routers.web2-app.tls.certResolver=letsencrypt
+      - traefik.http.services.web2-app.loadbalancer.server.port=${WEB_PORT}
+    restart: unless-stopped
+    networks:
+      - dokploy-network
     volumes:
       - media_data:/content:ro
 
