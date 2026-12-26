@@ -4,6 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
     image: cosmic-media-nginx:latest
+    environment:
+      DOMAIN1: ${DOMAIN1:?DOMAIN1 is required in .env}
+      DOMAIN2: ${DOMAIN2:?DOMAIN2 is required in .env}
     expose:
       - ${WEB_PORT}
     labels:
