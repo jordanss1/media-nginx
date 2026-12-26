@@ -24,3 +24,4 @@ services:
 volumes:
   media_data:
     name: cosmic-media
+    external: true
